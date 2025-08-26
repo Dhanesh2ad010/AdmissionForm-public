@@ -1,0 +1,40 @@
+﻿@page
+@model AdmissionForm.Pages.Admin.RoundAdmittedCategories.CreateModel
+
+        @{
+        ViewData["Title"] = "Create";
+            Layout = "~/Pages/Shared/_Layout.cshtml";
+        }
+        
+        <h1>Create</h1>
+        
+    <h4>RoundAdmittedCategory</h4>
+    <hr />
+    <div class="row">
+    <div class="col-md-4">
+    <form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="RoundAdmittedCategory.Name" class="control-label"></label>
+                <input asp-for="RoundAdmittedCategory.Name" class="form-control" />
+                <span asp-validation-for="RoundAdmittedCategory.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="RoundAdmittedCategory.IsActive" /> @Html.DisplayNameFor(model => model.RoundAdmittedCategory.IsActive)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

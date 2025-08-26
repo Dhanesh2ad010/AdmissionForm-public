@@ -1,0 +1,102 @@
+﻿@model AdmissionForm.Pages_Admission.CreateModel
+<h4>Residential Address</h4>
+<hr />
+
+<div class="row">
+
+
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="PersonalDetails.PermanentAddressNo" class="control-label"></label>
+            <input asp-for="PersonalDetails.PermanentAddressNo" class="form-control" />
+            <span asp-validation-for="PersonalDetails.PermanentAddressNo" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PersonalDetails.PermanentAddressStreet" class="control-label"></label>
+            <input asp-for="PersonalDetails.PermanentAddressStreet" class="form-control" />
+            <span asp-validation-for="PersonalDetails.PermanentAddressStreet" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.PermanentAddressLocation" class="control-label"></label>
+            <input asp-for="PersonalDetails.PermanentAddressLocation" class="form-control" />
+            <span asp-validation-for="PersonalDetails.PermanentAddressLocation" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.PermanentAddressPincode" class="control-label"></label>
+            <input asp-for="PersonalDetails.PermanentAddressPincode" class="form-control" />
+            <span asp-validation-for="PersonalDetails.PermanentAddressPincode" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.PermanentAddressTaluk" class="control-label"></label>
+            <select asp-for="PersonalDetails.PermanentAddressTaluk" asp-items="Model.PersonalDetails.Taluk" class="form-control">
+                <option value="">Select Taluk </option>
+            </select>
+            <span asp-validation-for="PersonalDetails.PermanentAddressTaluk" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.PermanentAddressDistrict" class="control-label"></label>
+            <select asp-for="PersonalDetails.PermanentAddressDistrict" asp-items="Model.PersonalDetails.Districts" class="form-control">
+                <option value="">Select District</option>
+            </select>
+            <span asp-validation-for="PersonalDetails.PermanentAddressDistrict" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.PermanentAddressState" class="control-label"></label>
+            <select asp-for="PersonalDetails.PermanentAddressState" asp-items="Model.PersonalDetails.StateOptions" class="form-control">
+                <option value="">Select State</option>
+            </select>
+            <span asp-validation-for="PersonalDetails.PermanentAddressState" class="text-danger"></span>
+        </div>
+    </div>
+   
+    <div class="col-md-6">
+        <label for="sameAsPermanent">
+            <input type="checkbox" id="sameAsPermanent" />
+            Use Permanent Address as Communication Address
+        </label>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.CommunicationAddressNo" class="control-label"></label>
+            <input asp-for="PersonalDetails.CommunicationAddressNo" class="form-control" />
+            <span asp-validation-for="PersonalDetails.CommunicationAddressNo" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PersonalDetails.CommunicationAddressStreet" class="control-label"></label>
+            <input asp-for="PersonalDetails.CommunicationAddressStreet" class="form-control" />
+            <span asp-validation-for="PersonalDetails.CommunicationAddressStreet" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.CommunicationAddressLocation" class="control-label"></label>
+            <input asp-for="PersonalDetails.CommunicationAddressLocation" class="form-control" />
+            <span asp-validation-for="PersonalDetails.CommunicationAddressLocation" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.CommunicationAddressPincode" class="control-label"></label>
+            <input asp-for="PersonalDetails.CommunicationAddressPincode" class="form-control" />
+            <span asp-validation-for="PersonalDetails.CommunicationAddressPincode" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.CommunicationAddressTaluk" class="control-label"></label>
+            <select asp-for="PersonalDetails.CommunicationAddressTaluk" asp-items="Model.PersonalDetails.Taluk" class="form-control">
+                <option value="">Select Taluk</option>
+            </select>
+            <span asp-validation-for="PersonalDetails.CommunicationAddressTaluk" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.CommunicationAddressDistrict" class="control-label"></label>
+            <select asp-for="PersonalDetails.CommunicationAddressDistrict" asp-items="Model.PersonalDetails.Districts" class="form-control">
+                <option value="">Select District</option>
+            </select>
+            <span asp-validation-for="PersonalDetails.CommunicationAddressDistrict" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.CommunicationAddressState" class="control-label"></label>
+            <select asp-for="PersonalDetails.CommunicationAddressState" asp-items="Model.PersonalDetails.StateOptions" class="form-control">
+                <option value="">Select State</option>
+            </select>
+            <span asp-validation-for="PersonalDetails.CommunicationAddressState" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+

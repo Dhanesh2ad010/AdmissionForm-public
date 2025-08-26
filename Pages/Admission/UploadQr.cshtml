@@ -1,0 +1,12 @@
+﻿@page
+@model UploadQrModel
+
+<h2>Scan QR to Upload</h2>
+@foreach (var type in Model.QrImagesBase64.Keys)
+{
+    <div>
+        <h4>@type.ToUpper()</h4>
+        <img src="@Model.QrImagesBase64[type]" alt="QR for @type" />
+        <p>Scan to upload @type photo</p>
+    </div>
+}

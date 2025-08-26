@@ -1,0 +1,18 @@
+@page
+@model SyncPagesModel
+@{
+    ViewData["Title"] = "Page Sync Utility";
+}
+
+<h2>Sync Razor Pages to PageList</h2>
+
+<form method="post">
+    <button type="submit" class="btn btn-success">Run Sync</button>
+</form>
+
+@if (TempData["Status"] != null)
+{
+    <div class="alert alert-info mt-3">
+        @TempData["Status"]
+    </div>
+}

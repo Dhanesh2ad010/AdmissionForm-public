@@ -1,0 +1,27 @@
+﻿@page
+@model AdmissionForm.Pages.Admission.AadhaarVerificationModel
+@{
+    ViewData["Title"] = "Aadhaar Verification";
+}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="card w-50">
+        <div class="card-header text-center">
+            <h4 class="mb-0">Aadhaar Verification</h4>
+        </div>
+        <div class="card-body">
+            <form method="post" class="text-center">
+                <div class="form-group mb-3">
+                    <label asp-for="AadhaarNumber" class="form-label">Enter your Aadhaar Number</label>
+                    <input asp-for="AadhaarNumber" class="form-control w-50 mx-auto" maxlength="12" pattern="\d{12}" />
+                    <span asp-validation-for="AadhaarNumber" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary">Verify</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

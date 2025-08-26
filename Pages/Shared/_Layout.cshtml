@@ -1,0 +1,141 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject UserManager<AdmissionForm.Models.ApplicationUser> UserManager
+@inject IHttpContextAccessor HttpContextAccessor
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admission Portal</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AdmissionForm.styles.css" asp-append-version="true" />
+    <link href="~/lib/smartwizard/css/smart_wizard_round.css" rel="stylesheet" />
+    <link href="~/lib/font-awesome/css/all.min.css" rel="stylesheet" />
+    <link href="~/lib/tom-select/css/tom-select.css" rel="stylesheet"/>
+    <link href="~/lib/smartwizard/css/smart_wizard_round.min.css" rel="stylesheet" />
+    
+
+
+    
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow">
+            <div class="container">
+                 @if (User.Identity?.IsAuthenticated ?? false)
+                {
+                <button id="sidebarToggle" class="btn btn-outline-secondary desktop-toggle-btn" title="Toggle sidebar" style="float: left; margin-right: 10px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-list" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M2.5 12.5a.5.5 0 010-1h11a.5.5 0 010 1h-11zm0-4a.5.5 0 010-1h11a.5.5 0 010 1h-11zm0-4a.5.5 0 010-1h11a.5.5 0 010 1h-11z"/>
+                    </svg>
+                </button>
+                }
+                <a class="navbar-brand" asp-area="" asp-page="/Index">Admission Portal</a>
+                
+                  @if (User.Identity?.IsAuthenticated ?? false)
+                {
+                    
+
+                    <button class="navbar-toggler mobile-menu-btn" type="button" id="mobileMenuToggle">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                }
+                
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" 
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="dropdown-toggle"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-end">
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+          
+        </nav>
+    </header>
+
+    <div class="wrapper">
+        <div class="d-flex" id="layout-wrapper">
+            @if (User.Identity?.IsAuthenticated ?? false)
+            {
+                
+                <!-- Sidebar Navigation -->
+                <nav class="bg-light border-end sidebar p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="mb-0">Menu</h5>
+                        <!-- Desktop toggle button (hidden on mobile) -->
+                        
+                    </div>
+                    
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link @(Context.Request.Path == "/" ? "active" : "")" asp-page="/Index">
+                             Home
+                            </a>
+                        </li>
+                        @{
+                            var role = User.FindFirst("Role")?.Value;
+
+                        }
+
+                        @if (role.ToString() == "Admin")
+                        {
+
+                            @await Component.InvokeAsync("FolderNav")
+                          
+                                <li class="nav-item">
+                                    <a class="nav-link @(Context.Request.Path == "/Admin/Sync/SyncPages" ? "active" : "")" asp-page="/Admin/Sync/SyncPages">
+                                        Sync Pages
+                                    </a>
+                                </li>
+                   
+                        }
+            
+                    </ul>
+                
+                   
+                   
+
+                  
+
+
+                </nav>
+                
+                <!-- Overlay for mobile sidebar -->
+                <div class="sidebar-overlay" id="sidebarOverlay"></div>
+            }
+            
+            <!-- Main Content Area -->
+            <div class="main-content flex-grow-1 p-4">
+                <main role="main">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+
+        <footer class="border-top footer text-muted text-center py-3">
+            <div class="container">
+                © 2025 - Admission Portal - <a asp-area="" asp-page="/Privacy">Privacy</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap Icons (optional) -->
+
+    
+    
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/smartwizard/js/jquery.smartWizard.min.js"></script>
+
+    <script src="~/lib/tom-select/js/tom-select.complete.min.js"></script>
+
+
+ 
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

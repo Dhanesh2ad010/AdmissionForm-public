@@ -1,0 +1,151 @@
+﻿@model AdmissionForm.Pages_Admission.CreateModel
+
+<div class="row">
+    <div class="col-md-4" id="CounsellingApplicationNoid">
+        <div class="form-group">
+            <label asp-for="AcademicDetails.CounsellingApplicationNo" class="control-label"></label>
+            <input asp-for="AcademicDetails.CounsellingApplicationNo" class="form-control" />
+            <span asp-validation-for="AcademicDetails.CounsellingApplicationNo" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="col-md-4" id="GQAdmissionNumberid">
+        <div class="form-group">
+            <label asp-for="AcademicDetails.GQAdmissionNumber" class="control-label"></label>
+            <input asp-for="AcademicDetails.GQAdmissionNumber" class="form-control" />
+            <span asp-validation-for="AcademicDetails.GQAdmissionNumber" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-4" id="CounsellingGeneralRankid">
+        <div class="form-group">
+            <label asp-for="AcademicDetails.CounsellingGeneralRank" class="control-label"></label>
+            <input asp-for="AcademicDetails.CounsellingGeneralRank" class="form-control" />
+            <span asp-validation-for="AcademicDetails.CounsellingGeneralRank" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    
+
+    <div class="col-md-4">
+        <div class="form-group">
+            <label asp-for="AcademicDetails.ScholarShip" class="control-label"></label>
+            <select asp-for="AcademicDetails.ScholarShip" asp-items="Model.ScholarShipOptions" class="form-control" >
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="AcademicDetails.ScholarShip" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group" id="FirstGraduateCertificateNoid">
+            <label asp-for="AcademicDetails.FirstGraduateCertificateNo" class="control-label"></label>
+            <input asp-for="AcademicDetails.FirstGraduateCertificateNo" class="form-control" />
+            <span asp-validation-for="AcademicDetails.FirstGraduateCertificateNo" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<h4>Occupation of Parents/Guardian</h4>
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            <label asp-for="AcademicDetails.Occupation" class="control-label"></label>
+            <input asp-for="AcademicDetails.Occupation" class="form-control" />
+            <span asp-validation-for="AcademicDetails.Occupation" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="form-group">
+            <label asp-for="AcademicDetails.JobDetails" class="control-label"></label>
+            <input asp-for="AcademicDetails.JobDetails" class="form-control" />
+            <span asp-validation-for="AcademicDetails.JobDetails" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label asp-for="AcademicDetails.AnnualIncome" class="control-label"></label>
+            <input asp-for="AcademicDetails.AnnualIncome" class="form-control" />
+            <span asp-validation-for="AcademicDetails.AnnualIncome" class="text-danger"></span>
+        </div>
+    </div>
+
+</div>
+<h4>Student Bank Account Details</h4>
+<div class="row">
+
+
+    <div class="col-md-4">
+        <div class="form-group">
+            <label asp-for="AcademicDetails.NameOfTheBank" class="control-label"></label>
+            <input asp-for="AcademicDetails.NameOfTheBank" class="form-control" />
+            <span asp-validation-for="AcademicDetails.NameOfTheBank" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label asp-for="AcademicDetails.BranchNameOfTheBank" class="control-label"></label>
+            <input asp-for="AcademicDetails.BranchNameOfTheBank" class="form-control" />
+            <span asp-validation-for="AcademicDetails.BranchNameOfTheBank" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label asp-for="AcademicDetails.BranchCodeNo" class="control-label"></label>
+            <input asp-for="AcademicDetails.BranchCodeNo" class="form-control" />
+            <span asp-validation-for="AcademicDetails.BranchCodeNo" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            <label asp-for="AcademicDetails.IFSC" class="control-label"></label>
+            <input asp-for="AcademicDetails.IFSC" class="form-control" />
+            <span asp-validation-for="AcademicDetails.IFSC" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="form-group">
+            <label asp-for="AcademicDetails.MICR" class="control-label"></label>
+            <input asp-for="AcademicDetails.MICR" class="form-control" />
+            <span asp-validation-for="AcademicDetails.MICR" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label asp-for="AcademicDetails.AccountHolderName" class="control-label"></label>
+            <input asp-for="AcademicDetails.AccountHolderName" class="form-control" />
+            <span asp-validation-for="AcademicDetails.AccountHolderName" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+   
+
+    <div class="col-md-4">
+        <div class="form-group">
+            <label asp-for="AcademicDetails.AccountNo" class="control-label"></label>
+            <input asp-for="AcademicDetails.AccountNo" class="form-control" />
+            <span asp-validation-for="AcademicDetails.AccountNo" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<h4 class="text-center mt-2">JOINT DECLARATION BY THE APPLICANT AND PARENT/GUARDIAN</h4>
+<p class="text-center">We hereby solemnly affirm that the information furnished by us in the Application form and also in the enclosure thereto submitted by us are true. If any information furnished therein is untrue in material particulars or on verification at a later stage, we are liable for criminal prosecution and we also agree to forgo the seat in this Institution / for removal of student's name from roll of the Institution at whatever the stage of study he/she may be at the time of detection of such wrong particulars. If admitted, we agree to abide by the rules and regulations of the Institution and submit the Anti-ragging Affidavits by the Student and by the Parent within 2 weeks from the date of commencement of the Semester / College reopening. In the event of any violation of the College rules / Hostel rules by the Student we agree to obey the action taken by the Institution.</p>
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="AcademicDetails.How" class="control-label"></label>
+            <input asp-for="AcademicDetails.How" class="form-control" />
+            <span asp-validation-for="AcademicDetails.How" class="text-danger"></span>
+        </div>
+    </div>
+</div>

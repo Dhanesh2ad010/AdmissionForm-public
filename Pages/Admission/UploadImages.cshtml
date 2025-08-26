@@ -1,0 +1,76 @@
+﻿
+@page
+@{
+    Layout = "_Layout";
+}
+@model UploadImagesModel
+<link href="~/lib/filepond/filepond.css" rel="stylesheet" />
+<link href="~/lib/filepond/filepond-plugin-image-preview/dist/filepond-plugin-image-preview.css" rel="stylesheet"/>
+<style>
+    .filepond--credits {
+        display: none !important;
+    }
+
+</style>
+<div class="upload-container" style="max-width: 600px; margin: 0 auto; padding: 20px; font-family: 'Segoe UI', Arial, sans-serif;">
+    <h2 style="text-align: center; color: #2c3e50; margin-bottom: 30px;">Upload Admission Images</h2>
+
+    @if (Model.ErrorMessage != null)
+    {
+        <div class="alert alert-danger" style="padding: 15px; margin-bottom: 20px; border: 1px solid #ebccd1; border-radius: 4px; color: #a94442; background-color: #f2dede;">
+            @Model.ErrorMessage
+        </div>
+    }
+
+    <div>
+        <form method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Token" />
+
+            <div>
+                <label>Profile Photo</label>
+                <div class="file-input-wrapper" >
+                    <input asp-for="ProfilePhoto" type="file" class="filepond" id="profilePhotoInput" accept="image/*" />
+                </div>
+            </div>
+            <!-- Father Photo -->
+            <div>
+                <label>Father Photo</label>
+                <div class="file-input-wrapper">
+                    <input asp-for="FatherPhoto" type="file" class="filepond" id="fatherPhotoInput" accept="image/*" />
+                    <span asp-validation-for="FatherPhoto" class="text-danger"></span>
+                </div>
+            </div>
+            <!-- Mother Photo -->
+            <div>
+                <label>Mother Photo</label>
+                <div class="file-input-wrapper">
+                    <input asp-for="MotherPhoto" type="file" class="filepond" id="motherPhotoInput" accept="image/*" />
+                    <span asp-validation-for="MotherPhoto" class="text-danger"></span>
+                </div>
+            </div>
+            <!-- Signature -->
+            <div>
+                <label>Signature Photo</label>
+                <div class="file-input-wrapper">
+                    <input asp-for="Signature" type="file" class="filepond" id="signatureInput" accept="image/*" />
+                    <span asp-validation-for="Signature" class="text-danger"></span>
+                </div>
+            </div>
+            <button type="submit"
+                    style="width: 100%; padding: 12px; background-color: #3498db; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color 0.3s;">
+                Upload Images
+            </button>
+        </form>
+    </div>
+</div>
+<script src="~/lib/filepond/filepond.js"></script>
+<script src="~/lib/filepond/filepond-plugin-file-validate-type/dist/filepond-plugin-file-validate-type.js"></script>
+<script src="~/lib/filepond/filepond-plugin-image-exif-orientation/dist/filepond-plugin-image-exif-orientation.js"></script>
+<script src="~/lib/filepond/filepond-plugin-image-preview/dist/filepond-plugin-image-preview.js"></script>
+<script src="~/lib/filepond/filepond-plugin-image-edit/dist/filepond-plugin-image-edit.js"></script>
+<script src="~/lib/filepond/filepond-plugin-file-validate-size/dist/filepond-plugin-file-validate-size.js"></script>
+<script src="~/lib/filepond/filepond-plugin-image-resize/dist/filepond-plugin-image-resize.js"></script>
+<script src="~/lib/filepond/filepond-plugin-image-crop/dist/filepond-plugin-image-crop.min.js"></script>
+<script src="~/lib/filepond/filepond-plugin-image-transform/dist/filepond-plugin-image-transform.js"></script>
+
+<script src="~/js/filepond.js"></script>

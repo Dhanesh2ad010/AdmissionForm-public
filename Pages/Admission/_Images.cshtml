@@ -1,0 +1,63 @@
+﻿@model AdmissionForm.Pages_Admission.CreateModel
+@inject AdmissionForm.Services.IImageService _imageService
+
+
+<div class="upload-qr-section" style="text-align: center; max-width: 300px; margin: 0 auto;">
+    <p class="instruction" style="margin-bottom: 10px; font-size: 14px;">
+        Scan this QR code on your phone to upload images:
+    </p>
+    <div class="qr-wrapper" style="margin-bottom: 10px;">
+        <img src="data:image/png;base64,@Model.UploadQrBase64"
+             alt="Upload QR"
+             class="qr-image"
+             style="width: 150px; height: 150px;" />
+    </div>
+    <p class="alt-link" style="font-size: 12px; word-break: break-all;">
+        Or open this link directly:<br>
+        <a href="@Model.UploadPageUrl"
+           target="_blank"
+           rel="noopener noreferrer"
+           style="font-size: 11px; color: #0066cc;">
+            @Model.UploadPageUrl
+        </a>
+    </p>
+    <button id="refreshDivBtn" class="btn btn-info">Preview Images</button>
+</div>
+
+<div class="image-preview-section row" id="myDiv">
+    @if (!string.IsNullOrEmpty(Model.PersonalDetails.ProfilePhotoPath))
+    {
+        <div class="col-md-3">
+            <label>Profile Photo</label><br />
+            <img src="@_imageService.GetImageUrl(Model.PersonalDetails.ProfilePhotoPath)" alt="Profile Photo" width="150" />
+           
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.PersonalDetails.FatherProfilePhotoPath))
+    {
+        <div class="col-md-3">
+            <label>Father Photo</label><br />
+            <img src="@_imageService.GetImageUrl(Model.PersonalDetails.FatherProfilePhotoPath)" alt="Father Photo" width="150" />
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.PersonalDetails.MotherProfilePhotoPath))
+    {
+        <div class="col-md-3">
+            <label>Mother Photo</label><br />
+            
+            <img src="@_imageService.GetImageUrl(Model.PersonalDetails.MotherProfilePhotoPath)" alt="Mother Photo" width="150" />
+            
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.PersonalDetails.SignaturePath))
+    {
+        <div class="col-md-3">
+            <label>Signature</label><br />
+            <img src="@_imageService.GetImageUrl(Model.PersonalDetails.SignaturePath)" alt="Signature" width="150" />
+        </div>
+    }
+</div>
+

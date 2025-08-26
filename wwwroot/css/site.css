@@ -1,0 +1,74 @@
+/* Custom CSS for mobile responsiveness */
+    .sidebar {
+        min-width: 250px;
+        max-width: 250px;
+        transition: all 0.3s;
+        height: 100vh;
+        overflow-y: auto;
+    }
+    
+    .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0,0,0,0.5);
+        z-index: 999;
+        display: none;
+    }
+    
+    .main-content {
+        transition: all 0.3s;
+        width: 100%;
+    }
+    
+    .sidebar-collapsed {
+        margin-left: -250px;
+    }
+    
+    .mobile-menu-container {
+        display: none;
+        width: 100%;
+        background: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    @media (max-width: 991.98px) {
+        .sidebar {
+            position: fixed;
+            z-index: 1000;
+            left: -250px;
+            top: 0;
+            height: 100vh;
+        }
+        
+        .sidebar.active {
+            left: 0;
+        }
+        
+        .sidebar-overlay.active {
+            display: block;
+        }
+        
+        .mobile-menu-container {
+            display: flex;
+            justify-content: flex-end;
+            padding: 0.5rem 1rem;
+        }
+        
+        .desktop-toggle-btn {
+            display: none;
+        }
+        
+        .main-content {
+            margin-left: 0 !important;
+        }
+    }
+    
+    .nav-link.active {
+        font-weight: 500;
+        color: #0d6efd !important;
+        background-color: rgba(13, 110, 253, 0.1);
+        }
+/* Limit FilePond container height */

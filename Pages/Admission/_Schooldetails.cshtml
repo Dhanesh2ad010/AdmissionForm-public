@@ -1,0 +1,956 @@
+﻿@model AdmissionForm.Pages_Admission.CreateModel
+
+<h4>School Details</h4>
+<hr />
+<div class="row">
+    <div class="form-check mb-3">
+        <input type="checkbox" id="sameForAllSchools" class="form-check-input" onclick="copySchoolDetails()">
+        <label class="form-check-label" for="sameForAllSchools">
+            Use same School Name, Type, Category, Medium & Passing Year for all classes
+        </label>
+    </div>
+    <div >
+        <table class="table table-bordered table-responsive">
+            <thead class="table-dark">
+                <tr>
+                    <th>Grade</th>
+                    <th>School Name</th>
+                    <th>School Type</th>
+                    <th>School Category</th>
+                    <th>School Medium</th>
+                    <th>Passing Year</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 6th Grade Row -->
+                <tr>
+                    <td>6th</td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.SchoolName6th" asp-items="Model.SchoolDetails.Schools" class="form-control" autocomplete="off">
+                                <option value="">Select School</option>
+                            </select>
+                            <span asp-validation-for="SchoolDetails.SchoolName6th" class="text-danger"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.SchoolType6th" asp-items="Model.SchoolDetails.SchoolTypes" class="form-control" >
+                                <option value="">Select School Type</option>
+                            </select>
+                            <span asp-validation-for="SchoolDetails.SchoolType6th" class="text-danger"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.SchoolCategory6th" asp-items="Model.SchoolDetails.SchoolCategory" class="form-control">
+                                <option value=""> Select Category</option>
+                            </select>
+                            <span asp-validation-for="SchoolDetails.SchoolCategory6th" class="text-danger"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.SchoolMedium6th" asp-items="Model.SchoolDetails.SchoolMediumofStudy" class="form-control" >
+                                <option value="">Select Medium</option>
+                            </select>
+                            <span asp-validation-for="SchoolDetails.SchoolMedium6th" class="text-danger"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.PassingYear6th" class="form-control">
+                                
+
+                            </select>
+                            <span asp-validation-for="SchoolDetails.PassingYear6th" class="text-danger"></span>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- 7th Grade Row -->
+                <tr>
+                    <td>7th</td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.SchoolName7th" asp-items="Model.SchoolDetails.Schools" class="form-control" autocomplete="off">
+                                <option value="">Select School</option>
+                            </select>
+                            <span asp-validation-for="SchoolDetails.SchoolName7th" class="text-danger"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.SchoolType7th" asp-items="Model.SchoolDetails.SchoolTypes" class="form-control">
+                                <option value="">Select School Type</option>
+                            </select>
+                            <span asp-validation-for="SchoolDetails.SchoolType7th" class="text-danger"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.SchoolCategory7th" asp-items="Model.SchoolDetails.SchoolCategory" class="form-control">
+                                <option value=""> Select Category</option>
+                            </select>
+                            <span asp-validation-for="SchoolDetails.SchoolCategory7th" class="text-danger"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.SchoolMedium7th" asp-items="Model.SchoolDetails.SchoolMediumofStudy" class="form-control">
+                                <option value="">Select Medium</option>
+                            </select>
+                            <span asp-validation-for="SchoolDetails.SchoolMedium7th" class="text-danger"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.PassingYear7th" class="form-control" >
+                                
+
+                            </select>
+
+                            <span asp-validation-for="SchoolDetails.PassingYear7th" class="text-danger"></span>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- 8th Grade Row -->
+                <tr>
+                    <td>8th</td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.SchoolName8th" asp-items="Model.SchoolDetails.Schools" class="form-control" autocomplete="off">
+                                <option value="">Select School</option>
+                            </select>
+                            <span asp-validation-for="SchoolDetails.SchoolName8th" class="text-danger"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.SchoolType8th" asp-items="Model.SchoolDetails.SchoolTypes" class="form-control">
+                                <option value="">Select School Type</option>
+                            </select>
+                            <span asp-validation-for="SchoolDetails.SchoolType8th" class="text-danger"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.SchoolCategory8th" asp-items="Model.SchoolDetails.SchoolCategory" class="form-control">
+                                <option value=""> Select Category</option>
+                            </select>
+                            <span asp-validation-for="SchoolDetails.SchoolCategory8th" class="text-danger"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.SchoolMedium8th" asp-items="Model.SchoolDetails.SchoolMediumofStudy" class="form-control">
+                                <option value="">Select Medium</option>
+                            </select>
+                            <span asp-validation-for="SchoolDetails.SchoolMedium8th" class="text-danger"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.PassingYear8th" class="form-control" >
+
+                                
+
+                            </select>
+                            <span asp-validation-for="SchoolDetails.PassingYear8th" class="text-danger"></span>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- 9th Grade Row -->
+                <tr>
+                    <td>9th</td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.SchoolName9th" asp-items="Model.SchoolDetails.Schools" class="form-control" autocomplete="off">
+                                <option value="">Select School</option>
+                            </select>
+                            <span asp-validation-for="SchoolDetails.SchoolName9th" class="text-danger"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.SchoolType9th" asp-items="Model.SchoolDetails.SchoolTypes" class="form-control">
+                                <option value="">Select School Type</option>
+                            </select>
+                            <span asp-validation-for="SchoolDetails.SchoolType9th" class="text-danger"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.SchoolCategory9th" asp-items="Model.SchoolDetails.SchoolCategory" class="form-control">
+                                <option value=""> Select Category</option>
+                            </select>
+                            <span asp-validation-for="SchoolDetails.SchoolCategory9th" class="text-danger"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.SchoolMedium9th" asp-items="Model.SchoolDetails.SchoolMediumofStudy" class="form-control">
+                                <option value="">Select Medium</option>
+                            </select>
+                            <span asp-validation-for="SchoolDetails.SchoolMedium9th" class="text-danger"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <select asp-for="SchoolDetails.PassingYear9th" class="form-control" >
+                                
+
+                            </select>
+                            <span asp-validation-for="SchoolDetails.PassingYear9th" class="text-danger"></span>
+                        </div>
+                    </td>
+                </tr>
+        
+            </tbody>
+        </table>
+    </div>
+</div>
+<h4>SSLC Details</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.SSLCDetails.SchoolName" class="control-label"></label>
+            <select asp-for="SchoolDetails.SSLCDetails.SchoolName" asp-items="Model.SchoolDetails.Schools" class="form-control">
+                <option value="">Select School</option>
+            </select>
+            <span asp-validation-for="SchoolDetails.SSLCDetails.SchoolName" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.SSLCDetails.SchoolType" class="control-label"></label>
+            <select asp-for="SchoolDetails.SSLCDetails.SchoolType" asp-items="Model.SchoolDetails.SchoolTypes" class="form-control">
+                <option value="">Select School Type</option>
+            </select>
+            <span asp-validation-for="SchoolDetails.SSLCDetails.SchoolType" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.SSLCDetails.PlaceofSchool" class="control-label"></label>
+            <input asp-for="SchoolDetails.SSLCDetails.PlaceofSchool" class="form-control" />
+            <span asp-validation-for="SchoolDetails.SSLCDetails.PlaceofSchool" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.SSLCDetails.SchoolCategory" class="control-label"></label>
+            <select asp-for="SchoolDetails.SSLCDetails.SchoolCategory" asp-items="Model.SchoolDetails.SchoolCategory" class="form-control">
+                <option value=""> Select Category</option>
+            </select>
+            <span asp-validation-for="SchoolDetails.SSLCDetails.SchoolCategory" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.SSLCDetails.SchoolMedium" class="control-label"></label>
+            <select asp-for="SchoolDetails.SSLCDetails.SchoolMedium" asp-items="Model.SchoolDetails.SchoolMediumofStudy" class="form-control">
+                <option value="">Select Medium</option>
+            </select>
+            <span asp-validation-for="SchoolDetails.SSLCDetails.SchoolMedium" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.SSLCDetails.PassingYear" class="control-label"></label>
+            <select asp-for="SchoolDetails.SSLCDetails.PassingYear" class="form-control" >
+                
+            </select>
+            <span asp-validation-for="SchoolDetails.SSLCDetails.PassingYear" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.SSLCDetails.RollNumber" class="control-label"></label>
+            <input asp-for="SchoolDetails.SSLCDetails.RollNumber" class="form-control" />
+            <span asp-validation-for="SchoolDetails.SSLCDetails.RollNumber" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.SSLCDetails.RegisterNumber" class="control-label"></label>
+            <input asp-for="SchoolDetails.SSLCDetails.RegisterNumber" class="form-control" />
+            <span asp-validation-for="SchoolDetails.SSLCDetails.RegisterNumber" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4" ">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.SSLCDetails.MarkSheetNumber" class="control-label"></label>
+            <input asp-for="SchoolDetails.SSLCDetails.MarkSheetNumber" class="form-control" />
+            <span asp-validation-for="SchoolDetails.SSLCDetails.MarkSheetNumber" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.SSLCDetails.StudiedIn" class="control-label"></label>
+            <select asp-for="SchoolDetails.SSLCDetails.StudiedIn" asp-items="Model.SchoolDetails.SchoolStudiedin" class="form-control">
+                <option value=""> Select</option>
+            </select>
+            <span asp-validation-for="SchoolDetails.SSLCDetails.StudiedIn" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+<table class="table table-bordered">
+    <thead class="table-primary">
+        <tr>
+            <th>Subject</th>
+            <th>Obtained Marks</th>
+            <th>Total Marks</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Language -->
+        <tr>
+            <td>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SchoolDetails.SSLCDetails.Language)
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input asp-for="SchoolDetails.SSLCDetails.LanguageObtainedMarks" class="form-control" />
+                    <span asp-validation-for="SchoolDetails.SSLCDetails.LanguageObtainedMarks" class="text-danger"></span>
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input asp-for="SchoolDetails.SSLCDetails.LanguageMarks" class="form-control" value="100" readonly/>
+                    <span asp-validation-for="SchoolDetails.SSLCDetails.LanguageMarks" class="text-danger"></span>
+                </div>
+            </td>
+        </tr>
+
+        <!-- English -->
+        <tr>
+            <td>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SchoolDetails.SSLCDetails.English)
+                  
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input asp-for="SchoolDetails.SSLCDetails.EnglishObtainedMarks" class="form-control" />
+                    <span asp-validation-for="SchoolDetails.SSLCDetails.EnglishObtainedMarks" class="text-danger"></span>
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input asp-for="SchoolDetails.SSLCDetails.EnglishMarks" class="form-control" value="100" readonly/>
+                    <span asp-validation-for="SchoolDetails.SSLCDetails.EnglishMarks" class="text-danger"></span>
+                </div>
+            </td>
+        </tr>
+
+        <!-- Mathematics -->
+        <tr>
+            <td>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SchoolDetails.SSLCDetails.Mathematics)
+                
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input asp-for="SchoolDetails.SSLCDetails.MathematicsObtainedMarks" class="form-control" />
+                    <span asp-validation-for="SchoolDetails.SSLCDetails.MathematicsObtainedMarks" class="text-danger"></span>
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input asp-for="SchoolDetails.SSLCDetails.MathematicsMarks" class="form-control" value="100" readonly/>
+                    <span asp-validation-for="SchoolDetails.SSLCDetails.MathematicsMarks" class="text-danger"></span>
+                </div>
+            </td>
+        </tr>
+
+        <!-- Science -->
+        <tr>
+            <td>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SchoolDetails.SSLCDetails.Science)
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input asp-for="SchoolDetails.SSLCDetails.ScienceObtainedMarks" class="form-control" />
+                    <span asp-validation-for="SchoolDetails.SSLCDetails.ScienceObtainedMarks" class="text-danger"></span>
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input asp-for="SchoolDetails.SSLCDetails.ScienceMarks" class="form-control" value="100" readonly/>
+                    <span asp-validation-for="SchoolDetails.SSLCDetails.ScienceMarks" class="text-danger"></span>
+                </div>
+            </td>
+        </tr>
+
+        <!-- Social Science -->
+        <tr>
+            <td>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SchoolDetails.SSLCDetails.SocialScience)
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input asp-for="SchoolDetails.SSLCDetails.SocialScienceObtainedMarks" class="form-control" />
+                    <span asp-validation-for="SchoolDetails.SSLCDetails.SocialScienceObtainedMarks" class="text-danger"></span>
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input asp-for="SchoolDetails.SSLCDetails.SocialScienceMarks" class="form-control" value="100" readonly/>
+                    <span asp-validation-for="SchoolDetails.SSLCDetails.SocialScienceMarks" class="text-danger"></span>
+                </div>
+            </td>
+        </tr>
+
+        <!-- Other Subject -->
+        <tr>
+            <td>
+                <div class="form-group">
+                    <input asp-for="SchoolDetails.SSLCDetails.OtherSubject" class="form-control" placeholder="Other Subject Name" />
+                    <span asp-validation-for="SchoolDetails.SSLCDetails.OtherSubject" class="text-danger"></span>
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input asp-for="SchoolDetails.SSLCDetails.OtherSubjectObtainedMarks" class="form-control" placeholder="Other Subject Obtained Mark" />
+                    <span asp-validation-for="SchoolDetails.SSLCDetails.OtherSubjectObtainedMarks" class="text-danger"></span>
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input asp-for="SchoolDetails.SSLCDetails.OtherSubjectMarks" class="form-control" placeholder="Other Subject Total Mark" />
+                    <span asp-validation-for="SchoolDetails.SSLCDetails.OtherSubjectMarks" class="text-danger"></span>
+                </div>
+            </td>
+        </tr>
+
+        <!-- Total Marks -->
+        <tr>
+            <td colspan="2" class="align-middle">
+                <label asp-for="SchoolDetails.SSLCDetails.ObtainedMarks" class="sr-only"></label>
+                <input asp-for="SchoolDetails.SSLCDetails.ObtainedMarks" class="form-control form-control-sm" placeholder="Total Obtained" />
+                <span asp-validation-for="SchoolDetails.SSLCDetails.ObtainedMarks" class="text-danger small"></span>
+            </td>
+            <td class="align-middle">
+                <label asp-for="SchoolDetails.SSLCDetails.TotalMarks" class="sr-only"></label>
+                <input asp-for="SchoolDetails.SSLCDetails.TotalMarks" class="form-control form-control-sm" placeholder="Max Total" />
+                <span asp-validation-for="SchoolDetails.SSLCDetails.TotalMarks" class="text-danger small"></span>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<div id="hscid">
+<h4>11th Standard Details</h4>
+<h5 class="mb-3">School Information</h5>
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.HSCDetails.SchoolName11th" class="control-label"></label>
+            <select asp-for="SchoolDetails.HSCDetails.SchoolName11th" asp-items="Model.SchoolDetails.Schools" class="form-control" autocomplete="off">
+                <option value="">Select School</option>
+            </select>
+            <span asp-validation-for="SchoolDetails.HSCDetails.SchoolName11th" class="text-danger"></span>
+        </div>
+      </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.HSCDetails.SchoolType11th" class="control-label"></label>
+            <select asp-for="SchoolDetails.HSCDetails.SchoolType11th" asp-items="Model.SchoolDetails.SchoolTypes" class="form-control">
+                <option value="">Select School Type</option>
+            </select>
+            <span asp-validation-for="SchoolDetails.HSCDetails.SchoolType11th" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.HSCDetails.SchoolCategory11th" class="control-label"></label>
+            <select asp-for="SchoolDetails.HSCDetails.SchoolCategory11th" asp-items="Model.SchoolDetails.SchoolCategory" class="form-control">
+                <option value=""> Select Category</option>
+            </select>
+            <span asp-validation-for="SchoolDetails.HSCDetails.SchoolCategory11th" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.HSCDetails.SchoolMedium11th" class="control-label"></label>
+            <select asp-for="SchoolDetails.HSCDetails.SchoolMedium11th" asp-items="Model.SchoolDetails.SchoolMediumofStudy" class="form-control">
+                <option value="">Select Medium</option>
+            </select>
+            <span asp-validation-for="SchoolDetails.HSCDetails.SchoolMedium11th" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.HSCDetails.PassingYear11th" class="control-label"></label>
+            <select asp-for="SchoolDetails.HSCDetails.PassingYear11th" class="form-control" >
+                
+
+            </select>
+            <span asp-validation-for="SchoolDetails.HSCDetails.PassingYear11th" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<h4>12th Standard Details</h4>
+
+<!-- School Information -->
+<h5 class="mb-3">School Information</h5>
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+        <label asp-for="SchoolDetails.HSCDetails.SchoolName12th" class="control-label"></label>
+        <select asp-for="SchoolDetails.HSCDetails.SchoolName12th" asp-items="Model.SchoolDetails.Schools" class="form-control">
+            <option value="">Select School</option>
+        </select>
+        <span asp-validation-for="SchoolDetails.HSCDetails.SchoolName12th" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+        <label asp-for="SchoolDetails.HSCDetails.SchoolType12th" class="control-label"></label>
+        <select asp-for="SchoolDetails.HSCDetails.SchoolType12th" asp-items="Model.SchoolDetails.SchoolTypes" class="form-control">
+            <option value="">Select School Type</option>
+        </select>
+        <span asp-validation-for="SchoolDetails.HSCDetails.SchoolType12th" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+        <label asp-for="SchoolDetails.HSCDetails.SchoolCategory12th" class="control-label"></label>
+        <select asp-for="SchoolDetails.HSCDetails.SchoolCategory12th" asp-items="Model.SchoolDetails.SchoolCategory" class="form-control">
+            <option value=""> Select Category</option>
+        </select>
+        <span asp-validation-for="SchoolDetails.HSCDetails.SchoolCategory12th" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+        <label asp-for="SchoolDetails.HSCDetails.SchoolMedium12th" class="control-label"></label>
+            <select asp-for="SchoolDetails.HSCDetails.SchoolMedium12th" asp-items="Model.SchoolDetails.SchoolMediumofStudy" class="form-control">
+                <option value="">Select Medium</option>
+            </select>
+        <span asp-validation-for="SchoolDetails.HSCDetails.SchoolMedium12th" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.HSCDetails.EducationQualification12th" class="control-label"></label>
+            <select asp-for="SchoolDetails.HSCDetails.EducationQualification12th" asp-items="Model.SchoolDetails.EducationQualificationoption" class="form-control">
+                <option value=""> Select </option>
+            </select>
+            <span asp-validation-for="SchoolDetails.HSCDetails.EducationQualification12th" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="SchoolDetails.HSCDetails.Studiedin12th" class="control-label"></label>
+            <select asp-for="SchoolDetails.HSCDetails.Studiedin12th" asp-items="Model.SchoolDetails.SchoolStudiedin" class="form-control">
+                <option value=""> Select</option>
+            </select>
+            <span asp-validation-for="SchoolDetails.HSCDetails.Studiedin12th" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+        <label asp-for="SchoolDetails.HSCDetails.PassingYear12th" class="control-label"></label>
+        <select asp-for="SchoolDetails.HSCDetails.PassingYear12th" class="form-control" >
+                
+        </select>
+        <span asp-validation-for="SchoolDetails.HSCDetails.PassingYear12th" class="text-danger"></span>
+        </div>
+    </div>
+   
+    <div class="col-md-6">
+        <div class="form-group">
+        <label asp-for="SchoolDetails.HSCDetails.PlaceofSchool12th" class="control-label"></label>
+        <input asp-for="SchoolDetails.HSCDetails.PlaceofSchool12th" class="form-control" />
+        <span asp-validation-for="SchoolDetails.HSCDetails.PlaceofSchool12th" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="form-group">
+        <label asp-for="SchoolDetails.HSCDetails.RollNumber12th" class="control-label"></label>
+        <input asp-for="SchoolDetails.HSCDetails.RollNumber12th" class="form-control" />
+        <span asp-validation-for="SchoolDetails.HSCDetails.RollNumber12th" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+        <label asp-for="SchoolDetails.HSCDetails.RegisterNumber12th" class="control-label"></label>
+        <input asp-for="SchoolDetails.HSCDetails.RegisterNumber12th" class="form-control" />
+        <span asp-validation-for="SchoolDetails.HSCDetails.RegisterNumber12th" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+        <label asp-for="SchoolDetails.HSCDetails.MarkSheetNumber12th" class="control-label"></label>
+        <input asp-for="SchoolDetails.HSCDetails.MarkSheetNumber12th" class="form-control" />
+        <span asp-validation-for="SchoolDetails.HSCDetails.MarkSheetNumber12th" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<!-- Academic Stream Marks -->
+<div class="row mb-4" >
+    <div class="col-md-12" id="academic">
+        <h5>Academic Stream Marks</h5>
+        <table class="table table-bordered" id="academicMarksTable">
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Marks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaLanguageMark" class="control-label"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaLanguageMark" class="form-control academic-mark" /></td>
+                </tr>
+                <tr>
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaEnglishMark" class="control-label"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaEnglishMark" class="form-control academic-mark" /></td>
+                </tr>
+                <tr>
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaMathematicsMark" class="control-label"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaMathematicsMark" class="form-control academic-mark" /></td>
+                </tr>
+                <tr>
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaPhysicsMark" class="control-label"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaPhysicsMark" class="form-control academic-mark" /></td>
+                </tr>
+                <tr>
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaChemistryMark" class="control-label"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaChemistryMark" class="form-control academic-mark" /></td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <select asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaElectiveName" asp-items="Model.SchoolDetails.ACaElectiveOptions" class="form-control">
+                            <option value=""> Select</option>
+                        </select>
+                    </td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaElectiveMark" class="form-control academic-mark" /></td>
+                </tr>
+                <tr class="table-info">
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaTotalMarks" class="control-label font-weight-bold"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaTotalMarks" class="form-control" readonly /></td>
+                </tr>
+                <tr class="table-info">
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaCutOffMark" class="control-label font-weight-bold"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaCutOffMark" class="form-control" readonly /></td>
+                </tr>
+                <tr class="table-info">
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaPCMAverage" class="control-label font-weight-bold"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdAcaPCMAverage" class="form-control" readonly /></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Vocational Stream Marks -->
+<div class="row mb-4" >
+    <div class="col-md-12" id="vocational">
+        <h5>Vocational Stream Marks</h5>
+        <table class="table table-bordered" id="vocationalMarksTable">
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Marks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdVocLanguageMark" class="control-label"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdVocLanguageMark" class="form-control vocational-mark" /></td>
+                </tr>
+                <tr>
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdVocEnglishMark" class="control-label"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdVocEnglishMark" class="form-control vocational-mark" /></td>
+                </tr>
+                <tr>
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdVocChemistryMark" class="control-label"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdVocChemistryMark" class="form-control vocational-mark" /></td>
+                </tr>
+                <tr>
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdVocMathematicsOrPhysicsName" class="control-label"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdVocMathematicsOrPhysicsName" class="form-control" /></td>
+                </tr>
+                <tr>
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdVocMathematicsOrPhysicsMark" class="control-label"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdVocMathematicsOrPhysicsMark" class="form-control vocational-mark" /></td>
+                </tr>
+           
+                <tr>
+                    <td>
+                        <select asp-for="SchoolDetails.HSCDetails.TwelfthStdVocVocationalTheoryName" asp-items="Model.SchoolDetails.VocElectiveOptions" class="form-control">
+                            <option value="">Select</option>
+                        </select>
+                    </td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdVocVocationalTheoryMark" class="form-control vocational-mark" /></td>
+                </tr>
+                <tr>
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdVocPracticalMark" class="control-label"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdVocPracticalMark" class="form-control vocational-mark" /></td>
+                </tr>
+                <tr class="table-info">
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdVocTotalMarks" class="control-label font-weight-bold"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdVocTotalMarks" class="form-control" readonly /></td>
+                </tr>
+                <tr class="table-info">
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdVocCutOffMark" class="control-label font-weight-bold"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdVocCutOffMark" class="form-control" readonly /></td>
+                </tr>
+                <tr class="table-info">
+                    <td><label asp-for="SchoolDetails.HSCDetails.TwelfthStdVocPCMAverage" class="control-label font-weight-bold"></label></td>
+                    <td><input asp-for="SchoolDetails.HSCDetails.TwelfthStdVocPCMAverage" class="form-control" readonly /></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+</div>
+
+<div id="Diplomacol">
+
+    <h4>Diploma Details</h4>
+<!-- Polytechnic College Information -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.NameOfThePolytechnicCollege" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.NameOfThePolytechnicCollege" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.NameOfThePolytechnicCollege" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.PolytechnicCollegePlace" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.PolytechnicCollegePlace" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.PolytechnicCollegePlace" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.MediumOfStudy" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.MediumOfStudy" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.MediumOfStudy" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.YearOfPassing" class="control-label"></label>
+                <select asp-for="SchoolDetails.DiplomoDetails.YearOfPassing" class="form-control" >
+
+                </select>
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.YearOfPassing" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.DiplomaRegisterNo" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.DiplomaRegisterNo" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.DiplomaRegisterNo" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.DiplomaCertificateNo" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.DiplomaCertificateNo" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.DiplomaCertificateNo" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.DiplomaStudiedIn" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.DiplomaStudiedIn" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.DiplomaStudiedIn" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Semester Marks -->
+    <h5 class="mt-4 mb-3">Semester Marks</h5>
+
+    <div class="row" id="diplomasem1">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.Sem1TotalMark" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.Sem1TotalMark" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.Sem1TotalMark" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.Sem1ObtainMark" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.Sem1ObtainMark" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.Sem1ObtainMark" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" id="diplomasem2">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.Sem2TotalMark" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.Sem2TotalMark" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.Sem2TotalMark" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.Sem2ObtainMark" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.Sem2ObtainMark" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.Sem2ObtainMark" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.Sem3TotalMark" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.Sem3TotalMark" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.Sem3TotalMark" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.Sem3ObtainMark" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.Sem3ObtainMark" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.Sem3ObtainMark" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.Sem4TotalMark" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.Sem4TotalMark" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.Sem4TotalMark" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.Sem4ObtainMark" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.Sem4ObtainMark" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.Sem4ObtainMark" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.Sem5TotalMark" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.Sem5TotalMark" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.Sem5TotalMark" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.Sem5ObtainMark" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.Sem5ObtainMark" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.Sem5ObtainMark" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.Sem6TotalMark" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.Sem6TotalMark" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.Sem6TotalMark" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.Sem6ObtainMark" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.Sem6ObtainMark" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.Sem6ObtainMark" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diploma Summary -->
+    <h5 class="mt-4 mb-3">Diploma Summary</h5>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.TotalPercentages" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.TotalPercentages" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.TotalPercentages" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.DiplomaTotalMark" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.DiplomaTotalMark" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.DiplomaTotalMark" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="SchoolDetails.DiplomoDetails.DiplomaObtainMark" class="control-label"></label>
+                <input asp-for="SchoolDetails.DiplomoDetails.DiplomaObtainMark" class="form-control" />
+                <span asp-validation-for="SchoolDetails.DiplomoDetails.DiplomaObtainMark" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+</div>

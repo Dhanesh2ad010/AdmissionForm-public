@@ -1,0 +1,412 @@
+﻿@model AdmissionForm.Models.AdmissionRecords
+
+<style>
+    .summary-container {
+        font-family: Arial, sans-serif;
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .institution-name {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .institution-address {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    .section-title {
+        background-color: #f2f2f2;
+        padding: 5px;
+        font-weight: bold;
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+
+    .details-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 15px;
+    }
+
+        .details-table th, .details-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .details-table th {
+            background-color: #f2f2f2;
+            width: 30%;
+        }
+
+    .marks-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 15px;
+    }
+
+        .marks-table th, .marks-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .marks-table th {
+            background-color: #f2f2f2;
+        }
+
+    .footer {
+        margin-top: 30px;
+        font-size: 12px;
+    }
+
+    .signature-section {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 50px;
+    }
+
+    .signature-box {
+        width: 45%;
+        border-top: 1px solid #000;
+        padding-top: 5px;
+    }
+</style>
+
+<div class="summary-container">
+    <div class="header">
+        <div class="institution-name">RAMCO INSTITUTE OF TECHNOLOGY</div>
+        <div class="institution-address">
+            Approved by AICTE, New Delhi & Affiliated to Anna University<br>
+            North Venganallur Village, Rajapalayan - 626 117. Virudhunagar Dist.<br>
+            Phone : 04563 233 400, 402; E-mail : rlt@ritrjpm.ac.in; www.ritrjpm.ac.in
+        </div>
+        <h2>Admission Portfolio</h2>
+    </div>
+
+    <div class="section-title">Personal Details</div>
+    <table class="details-table">
+        <tr>
+            <th>Name of the Student</th>
+            <td>@Model.PersonalDetails.?Name</td>
+            <th>Sex</th>
+            <td>@Model.PersonalDetails?.Gender</td>
+            <th>D.o.B</th>
+            <td>@Model.PersonalDetails?.DateOfBirth.ToString("yyyy-MM-dd")</td>
+        </tr>
+        <tr>
+            <th>Age</th>
+            <td>@Model.PersonalDetails?.Age</td>
+            <th>Indian</th>
+            <td>Yes</td>
+            <th>Religion</th>
+            <td>@Model.PersonalDetails?.Religion</td>
+            <th>Mother Tongue</th>
+            <td>@Model.PersonalDetails?.MotherTongue</td>
+        </tr>
+        <tr>
+            <th>Nativity</th>
+            <td>@Model.PersonalDetails?.Nativity</td>
+            <th>Mobile No.</th>
+            <td>@Model.PersonalDetails?.PersonalMobileNo</td>
+            <th>Email ID</th>
+            <td>@Model.PersonalDetails?.PersonalEmailID</td>
+        </tr>
+        <tr>
+            <th>Father Name</th>
+            <td>@Model.PersonalDetails?.FatherName</td>
+            <th>Father Number</th>
+            <td>@Model.PersonalDetails?.FatherMobileNo</td>
+            <th>Community</th>
+            <td>@Model.AllottedCommunity</td>
+        </tr>
+        <tr>
+            <th>Mother Name</th>
+            <td>@Model.PersonalDetails?.MotherName</td>
+            <th>Mother Number</th>
+            <td>@Model.PersonalDetails?.MotherMobileNo</td>
+            <th>Caste</th>
+            <td>@Model.PersonalDetails?.Caste</td>
+        </tr>
+    </table>
+
+    <div class="section-title">Address Details</div>
+    <table class="details-table">
+        <tr>
+            <th>Permanent Address</th>
+            <td>@Model.PersonalDetails?.PermanentAddressStreet</td>
+        </tr>
+        <tr>
+            <th>Communication Address</th>
+            <td>@Model.PersonalDetails?.PermanentAddressStreet</td>
+        </tr>
+    </table>
+
+    <div class="section-title">Admission Details</div>
+    <table class="details-table">
+        <tr>
+            <th>Counseling Application Number</th>
+            <td>@Model.AcademicDetails?.CounsellingApplicationNo</td>
+            <th>Counselling General Rank</th>
+            <td>@Model.AcademicDetails?.CounsellingGeneralRank</td>
+        </tr>
+        <tr>
+            <th>QQ Seat Allotment Order</th>
+            <td>@Model.AcademicDetails?.GQAdmissionNumber</td>
+            <th>Management Application Number</th>
+            <td>N/A</td>
+        </tr>
+    </table>
+
+    <div class="section-title">Academic Information</div>
+    <table class="details-table">
+        <tr>
+            <th>Emis Number</th>
+            <td>@Model.SchoolDetails?.SSLCDetails?.RegisterNumber</td>
+        </tr>
+    </table>
+    <table class="details-table">
+        <tr>
+            <th>Std</th>
+            <th>Name of the School</th>
+            <th>Year</th>
+            <th>Place</th>
+            <th>Type</th>
+            <th>Medium</th>
+        </tr>
+        <tr>
+            <td>10th</td>
+            <td>@Model.SchoolDetails?.SSLCDetails?.SchoolName</td>
+            <td>@Model.SchoolDetails?.SSLCDetails?.PassingYear</td>
+            <td>@Model.SchoolDetails?.SSLCDetails?.PlaceofSchool</td>
+            <td>@Model.SchoolDetails?.SSLCDetails?.SchoolType</td>
+            <td>@Model.SchoolDetails?.SSLCDetails?.SchoolMedium</td>
+        </tr>
+        <tr>
+            <td>11th</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.SchoolName11th</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.PassingYear11th</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.PlaceofSchool11th</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.SchoolType11th</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.SchoolMedium11th</td>
+        </tr>
+        <tr>
+            <td>12th</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.SchoolName12th</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.PassingYear12th</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.PlaceofSchool12th</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.SchoolType12th</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.SchoolMedium12th</td>
+        </tr>
+    </table>
+
+    <div class="section-title">HSC and SSLC Details</div>
+    <table class="details-table">
+        <tr>
+            <th>SSLC/HSC</th>
+            <th>Register Number</th>
+            <th>Marksheet Number</th>
+            <th>Studied In</th>
+            <th>Exam Number</th>
+        </tr>
+        <tr>
+            <td>HSC</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.RegisterNumber12th</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.MarkSheetNumber12th</td>
+            <td>Tamilnadu</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.RollNumber12th</td>
+        </tr>
+        <tr>
+            <td>SSLC</td>
+            <td>@Model.SchoolDetails?.SSLCDetails?.RegisterNumber</td>
+            <td>@Model.SchoolDetails?.SSLCDetails?.MarkSheetNumber</td>
+            <td>Tamilnadu</td>
+            <td>@Model.SchoolDetails?.SSLCDetails?.RollNumber</td>
+        </tr>
+    </table>
+
+    <div class="section-title">Marks Scored in HSC</div>
+    <table class="marks-table">
+        <tr>
+            <th>Subject</th>
+            <th>Marks Scored (Out of 100)</th>
+        </tr>
+        <tr>
+            <td>Language</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.TwelfthStdAcaLanguageMark</td>
+        </tr>
+        <tr>
+            <td>English</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.TwelfthStdAcaEnglishMark</td>
+        </tr>
+        <tr>
+            <td>Mathematics</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.TwelfthStdAcaMathematicsMark</td>
+        </tr>
+        <tr>
+            <td>Physics</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.TwelfthStdAcaPhysicsMark</td>
+        </tr>
+        <tr>
+            <td>Chemistry</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.TwelfthStdAcaChemistryMark</td>
+        </tr>
+        <tr>
+            <td>Biology</td>
+            <td>@Model.SchoolDetails?.HSCDetails?.TwelfthStdAcaElectiveMark</td>
+        </tr>
+        <tr>
+            <td><strong>Total</strong></td>
+            <td><strong>@Model.SchoolDetails?.HSCDetails?.TwelfthStdAcaTotalMarks out of 600</strong></td>
+        </tr>
+        <tr>
+            <td><strong>Cut Off</strong></td>
+            <td><strong>@Model.SchoolDetails?.HSCDetails?.TwelfthStdAcaCutOffMark</strong></td>
+        </tr>
+        <tr>
+            <td><strong>PCM Average</strong></td>
+            <td><strong>@Model.SchoolDetails?.HSCDetails?.TwelfthStdAcaPCMAverage %</strong></td>
+        </tr>
+    </table>
+
+    <div class="section-title">Marks Scored in SSLC</div>
+    <table class="marks-table">
+        <tr>
+            <th>Subject</th>
+            <th>Marks Scored</th>
+        </tr>
+        <tr>
+            <td>Tamil</td>
+            <td>@Model.SchoolDetails?.SSLCDetails?.LanguageObtainedMarks out of 100</td>
+        </tr>
+        <tr>
+            <td>English</td>
+            <td>@Model.SchoolDetails?.SSLCDetails?.EnglishObtainedMarks out of 100</td>
+        </tr>
+        <tr>
+            <td>Maths</td>
+            <td>@Model.SchoolDetails?.SSLCDetails?.MathematicsObtainedMarks out of 100</td>
+        </tr>
+        <tr>
+            <td>Science</td>
+            <td>@Model.SchoolDetails?.SSLCDetails?.ScienceObtainedMarks out of 100</td>
+        </tr>
+        <tr>
+            <td>Social Science</td>
+            <td>@Model.SchoolDetails?.SSLCDetails?.SocialScienceObtainedMarks out of 100</td>
+        </tr>
+        <tr>
+            <td><strong>Total</strong></td>
+            <td><strong>@Model.SchoolDetails?.SSLCDetails?.ObtainedMarks out of 500</strong></td>
+        </tr>
+    </table>
+
+    <div class="section-title">Special Reservation</div>
+    <table class="details-table">
+        <tr>
+            <th>Scholarship</th>
+            <td>@Model.AcademicDetails?.ScholarShip</td>
+        </tr>
+    </table>
+
+    <div class="section-title">Occupation of Parent / Guardian</div>
+    <table class="details-table">
+        <tr>
+            <th>Occupation</th>
+            <td>@Model.AcademicDetails?.Occupation</td>
+            <th>Job Details</th>
+            <td>@Model.AcademicDetails?.JobDetails</td>
+        </tr>
+        <tr>
+            <th>Family Annual Income</th>
+            <td colspan="3">@Model.AcademicDetails?.AnnualIncome (As per Income Certificate)</td>
+        </tr>
+    </table>
+
+    <div class="section-title">Scholarship Information : (Only GQ)</div>
+    <table class="details-table">
+        <tr>
+            <th>Std.</th>
+            <th>School Name</th>
+            <th>School Type</th>
+        </tr>
+
+    </table>
+
+    <div class="section-title">Student Bank Account Details</div>
+    <table class="details-table">
+        <tr>
+            <th>Account Holder Name</th>
+            <td>@Model.AcademicDetails?.AccountHolderName</td>
+        </tr>
+        <tr>
+            <th>Bank Name</th>
+            <td>@Model.AcademicDetails?.NameOfTheBank</td>
+        </tr>
+        <tr>
+            <th>Branch Name</th>
+            <td>@Model.AcademicDetails?.BranchNameOfTheBank</td>
+        </tr>
+        <tr>
+            <th>IFSC Code</th>
+            <td>@Model.AcademicDetails?.IFSC</td>
+        </tr>
+        <tr>
+            <th>MICR Code</th>
+            <td>@Model.AcademicDetails?.MICR</td>
+        </tr>
+        <tr>
+            <th>Account Number</th>
+            <td>@Model.AcademicDetails?.AccountNo</td>
+        </tr>
+    </table>
+
+    <div class="section-title" style="page-break-before: always;">JOINT DECLARATION BY THE APPLICANT AND PARENT / GUARDIAN</div>
+    <p style="text-align: justify;">
+        We hereby solemnly affirm that the information furnished by us in the Application form and also in the enclosure there to submitted by us are true. If any information furnished therein is untrue in material particulars or on verification at a later stage, we are liable for criminal prosecution and we also agree to forgo the seat in this Institution / for removal of students name from roll of the Institution at whatever the stage of study he/she may be at the time of detection of such wrong particulars. If admitted, we agree to abide by the rules and regulations of the Institution and submit the Anti-ranging Affidavits by the Student and by the Parent within 2 weeks from the date of commencement of the Semester / College reopening. In the event of any violation of the College rules / Hostel rules by the Student we agree to obey the action taken by the Institution.
+    </p>
+
+    <div class="signature-section">
+        <div class="signature-box">
+            <p>Signature of the Parent / Guardian</p>
+            <p>Name : @Model.PersonalDetails?.FatherName</p>
+            <p>Place : Rajapalayam</p>
+        </div>
+        <div class="signature-box">
+            <p>Signature of the Student</p>
+            <p>Name : @Model.PersonalDetails?.Name/p>
+            <p>Date of Admission : @Model.AcademicDetails?.DateAdmission.ToString("dd-MM-yyyy")</p>
+        </div>
+    </div>
+
+    <div class="section-title">FOR OFFICE USE</div>
+    <table class="details-table">
+        <tr>
+            <th>ADMISSION STATUS</th>
+            <td>Admitted</td>
+        </tr>
+        <tr>
+            <th>ADMITTED UNDER QUOTA</th>
+            <td>@Model.Quota</td>
+        </tr>
+        <tr>
+            <th>BRANCH ALLOTTED</th>
+            <td>@Model.Department</td>
+        </tr>
+    </table>
+
+    <div class="footer">
+        <p>Generated On @DateTime.Now.ToString("MMMM dd, yyyy, hh:mm, tt")</p>
+    </div>
+</div>

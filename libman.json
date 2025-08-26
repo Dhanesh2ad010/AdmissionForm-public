@@ -1,0 +1,114 @@
+{
+  "version": "3.0",
+  "defaultProvider": "cdnjs",
+  "libraries": [
+    {
+      "library": "tailwindcss@4.1.11",
+      "destination": "wwwroot/lib/tailwindcss/"
+    },
+    {
+      "library": "font-awesome@7.0.0",
+      "destination": "wwwroot/lib/font-awesome/"
+    },
+    {
+      "library": "tom-select@2.4.3",
+      "destination": "wwwroot/lib/tom-select/"
+    },
+    {
+      "library": "filepond@4.32.8",
+      "destination": "wwwroot/lib/filepond/"
+    },
+    {
+      "provider": "unpkg",
+      "library": "filepond-plugin-file-validate-type@1.2.9",
+      "destination": "wwwroot/lib/filepond/filepond-plugin-file-validate-type/",
+      "files": [
+        "dist/filepond-plugin-file-validate-type.esm.js",
+        "dist/filepond-plugin-file-validate-type.esm.min.js",
+        "dist/filepond-plugin-file-validate-type.js",
+        "dist/filepond-plugin-file-validate-type.min.js"
+      ]
+    },
+    {
+      "provider": "unpkg",
+      "library": "filepond-plugin-image-exif-orientation@1.0.11",
+      "destination": "wwwroot/lib/filepond/filepond-plugin-image-exif-orientation/",
+      "files": [
+        "dist/filepond-plugin-image-exif-orientation.esm.js",
+        "dist/filepond-plugin-image-exif-orientation.esm.min.js",
+        "dist/filepond-plugin-image-exif-orientation.js",
+        "dist/filepond-plugin-image-exif-orientation.min.js"
+      ]
+    },
+    {
+      "provider": "unpkg",
+      "library": "filepond-plugin-image-preview@4.6.12",
+      "destination": "wwwroot/lib/filepond/filepond-plugin-image-preview/",
+      "files": [
+        "dist/filepond-plugin-image-preview.css",
+        "dist/filepond-plugin-image-preview.esm.js",
+        "dist/filepond-plugin-image-preview.esm.min.js",
+        "dist/filepond-plugin-image-preview.js",
+        "dist/filepond-plugin-image-preview.min.css",
+        "dist/filepond-plugin-image-preview.min.js"
+      ]
+    },
+    {
+      "provider": "unpkg",
+      "library": "filepond-plugin-image-crop@2.0.6",
+      "destination": "wwwroot/lib/filepond/filepond-plugin-image-crop/",
+      "files": [
+        "dist/filepond-plugin-image-crop.esm.js",
+        "dist/filepond-plugin-image-crop.esm.min.js",
+        "dist/filepond-plugin-image-crop.js",
+        "dist/filepond-plugin-image-crop.min.js"
+      ]
+    },
+    {
+      "provider": "unpkg",
+      "library": "filepond-plugin-image-resize@2.0.10",
+      "destination": "wwwroot/lib/filepond/filepond-plugin-image-resize/",
+      "files": [
+        "dist/filepond-plugin-image-resize.esm.js",
+        "dist/filepond-plugin-image-resize.esm.min.js",
+        "dist/filepond-plugin-image-resize.js",
+        "dist/filepond-plugin-image-resize.min.js"
+      ]
+    },
+    {
+      "provider": "unpkg",
+      "library": "filepond-plugin-image-transform@3.8.7",
+      "destination": "wwwroot/lib/filepond/filepond-plugin-image-transform/",
+      "files": [
+        "dist/filepond-plugin-image-transform.esm.js",
+        "dist/filepond-plugin-image-transform.esm.min.js",
+        "dist/filepond-plugin-image-transform.js",
+        "dist/filepond-plugin-image-transform.min.js"
+      ]
+    },
+    {
+      "provider": "unpkg",
+      "library": "filepond-plugin-image-edit@1.6.3",
+      "destination": "wwwroot/lib/filepond/filepond-plugin-image-edit/",
+      "files": [
+        "dist/filepond-plugin-image-edit.css",
+        "dist/filepond-plugin-image-edit.esm.js",
+        "dist/filepond-plugin-image-edit.esm.min.js",
+        "dist/filepond-plugin-image-edit.js",
+        "dist/filepond-plugin-image-edit.min.css",
+        "dist/filepond-plugin-image-edit.min.js"
+      ]
+    },
+    {
+      "provider": "unpkg",
+      "library": "filepond-plugin-file-validate-size@2.2.8",
+      "destination": "wwwroot/lib/filepond/filepond-plugin-file-validate-size/",
+      "files": [
+        "dist/filepond-plugin-file-validate-size.esm.js",
+        "dist/filepond-plugin-file-validate-size.esm.min.js",
+        "dist/filepond-plugin-file-validate-size.js",
+        "dist/filepond-plugin-file-validate-size.min.js"
+      ]
+    }
+  ]
+}

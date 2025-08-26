@@ -1,0 +1,289 @@
+﻿@page
+@model AdmissionForm.Pages.Users.StudentPersonalDetails.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].DateOfBirth)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].Gender)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].Age)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].Nationality)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].Religion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].Caste)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].MotherTongue)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].Nativity)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].PersonalMobileNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].PersonalEmailID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].FatherName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].FatherMobileNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].MotherName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].MotherMobileNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].GuardianName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].GuardianMobileNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].Community)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].CommunityNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].AadhaarNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].RollNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].RegisterationNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].PermanentAddressNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].PermanentAddressStreet)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].PermanentAddressLocation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].PermanentAddressPincode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].PermanentAddressTaluk)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].PermanentAddressDistrict)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].PermanentAddressState)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].CommunicationAddressNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].CommunicationAddressStreet)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].CommunicationAddressLocation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].CommunicationAddressPincode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].CommunicationAddressTaluk)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].CommunicationAddressDistrict)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].CommunicationAddressState)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].ProfilePhotoPath)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].FatherProfilePhotoPath)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].MotherProfilePhotoPath)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].SignaturePath)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].EMISID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].CreatedAt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonalDetails[0].AdmissionRecordsId)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.PersonalDetails) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateOfBirth)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Gender)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Age)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nationality)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Religion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Caste)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MotherTongue)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nativity)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PersonalMobileNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PersonalEmailID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FatherName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FatherMobileNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MotherName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MotherMobileNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.GuardianName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.GuardianMobileNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Community)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CommunityNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AadhaarNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RollNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RegisterationNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PermanentAddressNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PermanentAddressStreet)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PermanentAddressLocation)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PermanentAddressPincode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PermanentAddressTaluk)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PermanentAddressDistrict)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PermanentAddressState)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CommunicationAddressNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CommunicationAddressStreet)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CommunicationAddressLocation)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CommunicationAddressPincode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CommunicationAddressTaluk)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CommunicationAddressDistrict)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CommunicationAddressState)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProfilePhotoPath)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FatherProfilePhotoPath)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MotherProfilePhotoPath)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SignaturePath)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EMISID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedAt)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AdmissionRecordsId)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

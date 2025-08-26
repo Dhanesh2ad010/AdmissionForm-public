@@ -1,0 +1,18 @@
+﻿@page
+@model AdmissionForm.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert alert-success">
+        @Model.Message
+    </div>
+}
+
+<div class="text-center">
+    
+    <img src="~/images/ritlogo.webp"asp-append-version=true/>
+    <h1 class="display-4">Welcome to Admission Portal</h1>
+    <p><a asp-page="./Admission/AadhaarVerification">Click here to get Application form</a></p>
+</div>

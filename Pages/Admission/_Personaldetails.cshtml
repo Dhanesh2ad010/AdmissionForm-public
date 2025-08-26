@@ -1,0 +1,156 @@
+﻿@model AdmissionForm.Pages_Admission.CreateModel
+
+
+<h4>Personal Information</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+
+        <div class="form-group">
+            <label asp-for="PersonalDetails.Name" class="control-label"></label>
+            <input asp-for="PersonalDetails.Name" class="form-control" />
+            <span asp-validation-for="PersonalDetails.Name" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for=PersonalDetails.Gender" class="control-label"></label>
+            <select asp-for="PersonalDetails.Gender" asp-items="Model.PersonalDetails.GenderOptions" class="form-control">
+                <option value="">Choose Gender</option>
+            </select>
+            <span asp-validation-for="PersonalDetails.Gender" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PersonalDetails.Nativity" class="control-label"></label>
+            <select asp-for="PersonalDetails.Nativity" asp-items="Model.PersonalDetails.NativityOptions" class="form-control">
+                <option value="">Select Nativity</option>
+            </select>
+            <span asp-validation-for="PersonalDetails.Nativity" class="text-danger"></span>
+        </div>
+        
+        <div class="form-group">
+            <label asp-for="PersonalDetails.MotherTongue" class="control-label"></label>
+            <select asp-for="PersonalDetails.MotherTongue" asp-items="Model.PersonalDetails.MotherTongueOptions" class="form-control">
+                <option value="">Select Mother Tongue</option>
+
+            </select>
+            <span asp-validation-for="PersonalDetails.MotherTongue" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.EMISID" class="control-label"></label>
+            <input asp-for="PersonalDetails.EMISID" class="form-control" />
+            <span asp-validation-for="PersonalDetails.EMISID" class="text-danger"></span>
+        </div>
+        
+        <div class="form-group">
+
+            <label asp-for="PersonalDetails.Community" class="control-label"></label>
+            <select asp-for="PersonalDetails.Community" asp-items="Model.PersonalDetails.CommunityOptions" class="form-control">
+                <option value="">Select Community</option>
+
+            </select>
+            <span asp-validation-for="PersonalDetails.Community" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.Caste" class="control-label"></label>
+            <input asp-for="PersonalDetails.Caste" class="form-control" />
+            <span asp-validation-for="PersonalDetails.Caste" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+
+            <label asp-for="PersonalDetails.CommunityNumber" class="control-label"></label>
+            <input asp-for="PersonalDetails.CommunityNumber" class="form-control" />
+            <span asp-validation-for="PersonalDetails.CommunityNumber" class="text-danger"></span>
+        </div>
+
+
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label asp-for="PersonalDetails.DateOfBirth" class="control-label"></label>
+            <input asp-for="PersonalDetails.DateOfBirth" class="form-control" type="date" />
+            <span asp-validation-for="PersonalDetails.DateOfBirth" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.Age" class="control-label"></label>
+            <input asp-for="PersonalDetails.Age" class="form-control" type="number" />
+            <span asp-validation-for="PersonalDetails.Age" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PersonalDetails.Nationality" class="control-label"></label>
+            <select asp-for="PersonalDetails.Nationality" class="form-control" asp-items="Model.PersonalDetails.NationalityOptions">
+                <option value="">Select Nationality</option>
+            </select>
+            <span asp-validation-for="PersonalDetails.Nationality" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.Religion" class="control-label"></label>
+            <select asp-for="PersonalDetails.Religion" asp-items="Model.PersonalDetails.ReligionOptions" class="form-control">
+                <option value="">Select Religion</option>
+            </select>
+            <span asp-validation-for="PersonalDetails.Religion" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.AadhaarNumber" class="control-label"></label>
+            <input asp-for="PersonalDetails.AadhaarNumber" class="form-control" readonly />
+            <span asp-validation-for="PersonalDetails.AadhaarNumber" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.PersonalMobileNo" class="control-label"></label>
+            <input asp-for="PersonalDetails.PersonalMobileNo" class="form-control" />
+            <span asp-validation-for="PersonalDetails.PersonalMobileNo" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.PersonalEmailID" class="control-label"></label>
+            <input asp-for="PersonalDetails.PersonalEmailID" class="form-control" type="email" />
+            <span asp-validation-for="PersonalDetails.PersonalEmailID" class="text-danger"></span>
+        </div>
+
+    </div>
+
+</div>
+<h4>Parent/Guardian Information</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+
+
+
+        <div class="form-group">
+            <label asp-for="PersonalDetails.FatherName" class="control-label"></label>
+            <input asp-for="PersonalDetails.FatherName" class="form-control" />
+            <span asp-validation-for="PersonalDetails.FatherName" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.MotherName" class="control-label"></label>
+            <input asp-for="PersonalDetails.MotherName" class="form-control" />
+            <span asp-validation-for="PersonalDetails.MotherName" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.GuardianName" class="control-label"></label>
+            <input asp-for="PersonalDetails.GuardianName" class="form-control" />
+            <span asp-validation-for="PersonalDetails.GuardianName" class="text-danger"></span>
+        </div>
+
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label asp-for="PersonalDetails.FatherMobileNo" class="control-label"></label>
+            <input asp-for="PersonalDetails.FatherMobileNo" class="form-control" />
+            <span asp-validation-for="PersonalDetails.FatherMobileNo" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PersonalDetails.MotherMobileNo" class="control-label"></label>
+            <input asp-for="PersonalDetails.MotherMobileNo" class="form-control" />
+            <span asp-validation-for="PersonalDetails.MotherMobileNo" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+
+            <label asp-for="PersonalDetails.GuardianMobileNo" class="control-label"></label>
+            <input asp-for="PersonalDetails.GuardianMobileNo" class="form-control" />
+            <span asp-validation-for="PersonalDetails.GuardianMobileNo" class="text-danger"></span>
+        </div>
+
+    </div>
+
+</div>

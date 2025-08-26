@@ -1,0 +1,80 @@
+@page
+@model AdmissionForm.Pages_Admin_Roles.EditModel
+
+@{
+    ViewData["Title"] = "Edit Role";
+}
+
+<h2 class="mt-3 mb-4 text-primary">
+    <i class="bi bi-pencil-square"></i> Edit Role
+</h2>
+<hr />
+
+<div class="row">
+    <div class="col-lg-7 col-md-10 col-sm-12">
+        <form method="post" class="needs-validation" novalidate>
+            <input type="hidden" asp-for="Role.ID" />
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
+
+            <!-- Role Name -->
+            <div class="mb-3">
+                <label asp-for="Role.Name" class="form-label fw-semibold">Role Name</label>
+                <input asp-for="Role.Name" class="form-control" placeholder="e.g., Admissions Coordinator" required />
+                <span asp-validation-for="Role.Name" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <!-- Page Group Sections -->
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Assign Permissions by Page Group</label>
+
+                @foreach (var group in Model.PageGroups)
+                {
+                    <div class="border rounded mb-3 p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div>
+                                <strong>@group.Name</strong>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       name="SelectedPageGroupIDs"
+                                       value="@group.ID"
+                                       checked="@Model.AssignedPageGroupIDs.Contains(@group.ID)" />
+                                <label class="form-check-label">Enable Group</label>
+                            </div>
+                        </div>
+
+                        <div class="ps-3 pt-2 border-top">
+                            @foreach (var access in Model.AccessPoints.Where(a => a.PageGroupID == group.ID))
+                            {
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="checkbox"
+                                           name="SelectedAccessPointIDs"
+                                           value="@access.ID"
+                                           checked="@Model.AssignedAccessPointIDs.Contains(access.ID)" />
+                                    <label class="form-check-label">@access.Action</label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-start gap-2 mt-4">
+                <button type="submit" class="btn btn-success px-4">
+                    <i class="bi bi-check-circle-fill"></i> Save Changes
+                </button>
+                <a asp-page="./Index" class="btn btn-outline-secondary px-4">
+                    <i class="bi bi-arrow-left-circle"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

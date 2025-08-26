@@ -1,0 +1,17 @@
+﻿@page
+@model AdmissionForm.Pages.Admission.UploadSuccessModel
+@{
+}
+<div class="alert alert-success mt-4 text-center">
+    <h2> Image Uploaded Successfully!</h2>
+    <p>Your file <strong>@Model.FileName</strong> has been received.</p>
+
+    @if (!string.IsNullOrEmpty(Model.PreviewUrl))
+    {
+        <div class="mt-3">
+            <img src="@Model.PreviewUrl" alt="Uploaded Image" class="img-thumbnail" style="max-width: 300px;" />
+        </div>
+    }
+
+    <p class="mt-3 text-muted">You may now return to the Main form. Your image will appear after a refresh.</p>
+</div>

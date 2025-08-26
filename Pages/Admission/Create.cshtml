@@ -1,0 +1,295 @@
+@page
+@model AdmissionForm.Pages_Admission.CreateModel
+@using AdmissionForm.Models
+        @{
+        Layout = "_Layout";
+        }
+        
+        <!DOCTYPE html>
+        
+        <html>
+        <head>
+        <meta name="viewport" content="width=device-width" />
+        <title>Form</title>
+        </head>
+        <body>
+    <div class="text-center my-4">
+        <h1>TEST</h1>
+    </div>
+
+    <h4>Admission Form</h4>
+    <hr />
+    
+    <div class="tab-pane">
+        <form method="post" enctype="multipart/form-data" id="admissionform" autocomplete="off">
+           
+
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div id="smartwizard">
+                <div class="progress mb-3">
+                    <div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#step-1">
+                            <div class="num">1</div>
+                            Admission Details
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#step-2">
+                            <span class="num">2</span>
+                            Personal Details
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#step-3">
+                            <span class="num">3</span>
+                            Images
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="#step-4">
+                            <span class="num">4</span>
+                            Residential Address
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#step-5">
+                            <span class="num">5</span>
+                            School Details
+                        </a>
+
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#step-6">
+                            <span class="num">6</span>
+                            Acadmic Details
+                        </a>
+
+                    </li>
+
+                </ul>
+                <div>
+                    <div class="tab-content">
+                        <div class="tab-pane" id="step-1" role="tabpanel" aria-labelledby="step-1">
+                            <div class="row">
+                               
+                                
+                                <div class="col-md-6">
+
+                                    <div class="form-group">
+                                        <span class="text-danger">*</span>
+                                        <label asp-for="AdmissionRecords.AdmissionFor" class="control-label"></label>
+                                        <select asp-for="AdmissionRecords.AdmissionFor" asp-items="Model.AdmissionRecords.AdmissionForOptions" class="form-control">
+                                            <option value="">Select</option>
+                                        </select>
+                                        <span asp-validation-for="AdmissionRecords.AdmissionFor" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <span class="text-danger">*</span>
+                                        <label asp-for="AdmissionRecords.Department" class="control-label"></label>
+                                        <select asp-for="AdmissionRecords.Department" asp-items="Model.DepartmentOptions" class="form-control">
+                                            <option value="">Select Department</option>
+                                        </select>
+                                        <span asp-validation-for="AdmissionRecords.Department" class="text-danger"></span>
+                                    </div>
+
+
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <span class="text-danger">*</span>
+                                        <label asp-for="AdmissionRecords.Quota" class="control-label"></label>
+                                        <select asp-for="AdmissionRecords.Quota" asp-items="Model.AdmissionRecords.QuotaOptions" class="form-control">
+                                            <option value="">Select Quota</option>
+
+                                        </select>
+                                        <span asp-validation-for="AdmissionRecords.Quota" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <span class="text-danger">*</span>
+                                        <label asp-for="AdmissionRecords.Mode" class="control-label"></label>
+                                        <select asp-for="AdmissionRecords.Mode" asp-items="Model.AdmissionRecords.ModeOptions" class="form-control">
+                                            <option value="">Select Mode</option>
+
+                                        </select>
+                                        <span asp-validation-for="AdmissionRecords.Mode" class="text-danger"></span>
+                                    </div>
+
+
+
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-group" id="Round">
+                                        <label asp-for="AdmissionRecords.Round" class="control-label"></label>
+                                        <select asp-for="AdmissionRecords.Round" asp-items="Model.AdmissionRoundOptions" class="form-control">
+                                            <option value="">Select Round</option>
+                                        </select>
+                                        <span asp-validation-for="AdmissionRecords.Round" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label asp-for="AdmissionRecords.GroupCode" class="control-label"></label>
+                                        <input asp-for="AdmissionRecords.GroupCode" class="form-control" />
+                                        <span asp-validation-for="AdmissionRecords.GroupCode" class="text-danger"></span>
+                                    </div>
+                                    
+                                    
+                                        <div class="form-group" id="Qualification">
+                                            <label asp-for="SchoolDetails.Qualification" class="control-label"></label>
+                                            <select asp-for="SchoolDetails.Qualification" asp-items="Model.SchoolDetails.QualificationOptions" class="form-control" autocomplete="off">
+                                                
+                                            </select>
+                                            <span asp-validation-for="SchoolDetails.Qualification" class="text-danger"></span>
+                                        </div>
+                                  
+
+                                </div>
+                                <div class="col-md-6">
+                                    
+                                    <div class="form-group" id="AdmittedCategory">
+                                        <label asp-for="AdmissionRecords.AdmittedCategory" class="control-label"></label>
+                                        <select asp-for="AdmissionRecords.AdmittedCategory" asp-items="Model.RoundAdmittedCategoryOptions" class="form-control">
+                                            <option value="">Select Admitted Category</option>
+                                        </select>
+                                        <span asp-validation-for="AdmissionRecords.AdmittedCategory" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group" id="AllottedCommunity">
+                                        <label asp-for="AdmissionRecords.AllottedCommunity" class="control-label"></label>
+                                        <select asp-for="AdmissionRecords.AllottedCommunity" asp-items="Model.SeatAllottedCategoryOptions" class="form-control">
+                                            <option value="">Select Allotted Category</option>
+                                        </select>
+                                        <span asp-validation-for="AdmissionRecords.AllottedCommunity" class="text-danger"></span>
+                                    </div>
+                                    
+
+                                </div>
+                                <div class="col-md-6">
+
+                                    <div class="form-group" id="BusRoute">
+                                        <label asp-for="TransportDetails.BusRoute" class="control-label"></label>
+                                        <select asp-for="TransportDetails.BusRoute" asp-items="Model.BusRoutes" class="form-control">
+                                        <option value="">Select Bus Route</option>
+                                        </select>
+                                        <span asp-validation-for="TransportDetails.BusRoute" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group" id="BusNo">
+                                        <label asp-for="TransportDetails.BusNo" class="control-label"></label>
+                                        <input asp-for="TransportDetails.BusNo" class="form-control" readonly />
+                                        <span asp-validation-for="TransportDetails.BusNo" class="text-danger"></span>
+                                    </div>
+
+
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group" id="BusStop">
+                                        <label asp-for="TransportDetails.BusStop" class="control-label"></label>
+                                        <select asp-for="TransportDetails.BusStop" asp-items="Model.BusStops" class="form-control">
+                                            <option value="">Select Bus Stop</option>
+                                        </select>
+                                        <span asp-validation-for="TransportDetails.BusStop" class="text-danger"></span>
+                                    </div>
+                                   
+                                    <div class="form-group" id="BusTime">
+                                        <label asp-for="TransportDetails.BusTime" class="control-label"></label>
+                                        <input asp-for="TransportDetails.BusTime"  class="form-control" readonly/>
+                                          
+                                        <span asp-validation-for="TransportDetails.BusTime" class="text-danger"></span>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+            
+                        
+                        <div class="tab-pane" id="step-2" role="tabpanel" aria-labelledby="step-2">
+                            <partial name="_PersonalDetails" model="Model"/>
+                            
+                        </div>
+                        <div class="tab-pane" id="step-3" role="tabpanel" aria-labelledby="step-3">
+                            <partial name="_Images" model="Model" />
+
+                        </div>
+                        <div class="tab-pane" id="step-4" role="tabpanel" aria-labelledby="step-4">
+                            <partial name="_Address" model="Model" />
+                            
+                        </div>
+                        <div class="tab-pane" id="step-5" role="tabpanel" aria-labelledby="step-5">
+                            <partial name="_Schooldetails" model="Model" />
+                        </div>
+                        <div class="tab-pane" id="step-6" role="tabpanel" aria-labelledby="step-6">
+                            <partial name="_AcademicDetails" model="Model" />
+                            
+                        </div>
+                        
+                        @* 
+                        <input type="submit" value="Submit" class="btn btn-success" /> *@
+                    </div>
+                    
+                </div>
+             
+            </div>
+           
+        </form>
+    </div>
+    <script src="~/js/admissionform.js"></script>
+    <script src="~/js/tom-select.js"></script>
+
+
+    @section Scripts {
+  
+    
+    <script src="~/js/stepform.js"></script>
+
+        <script>
+             $(document).ready(function () {
+                // When route changes, load stops
+                $("#TransportDetails_BusRoute").on("change", function () {
+                    var route = $(this).val();
+                    var $busStop = $("#TransportDetails_BusStop");
+
+                    $busStop.empty().append('<option value="">Loading...</option>');
+
+                    if (route) {
+                        $.getJSON('@Url.Page("Create", "Stops")', { route: route }, function (data) {
+                            $busStop.empty().append('<option value="">Select Bus Stop</option>');
+                            $.each(data, function (i, stop) {
+                                $busStop.append($('<option>').val(stop.value).text(stop.text));
+                            });
+                        });
+                    } else {
+                        $busStop.empty().append('<option value="">Select Bus Stop</option>');
+                    }
+                });
+
+                // When stop changes, load bus details
+                $("#TransportDetails_BusStop").on("change", function () {
+                    var stop = $(this).val();
+                    var route = $("#TransportDetails_BusRoute").val();
+
+                    if (route && stop) {
+                        console.log("Sending:", { route, stop });
+                        $.getJSON('@Url.Page("Create", "BusDetails")', { route: route, stop: stop }, function (data) {
+                            console.log("BusDetails response:", data);
+                            $("#TransportDetails_BusNo").val(data.busNo);
+                            $("#TransportDetails_BusTime").val(data.busTime);
+                        });
+                    }
+                });
+            });
+           
+        </script>
+
+    
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+          
+}
+</body>
+</html>
+
